@@ -1,0 +1,38 @@
+<% const pageTitle = 'Kinder- & Jugendlichenpsychotherapie in Fürstenzell'; %>
+<%- include('_layout', { title: pageTitle, body: `
+<section class="hero">
+  <div class="blob one"></div><div class="blob two"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="pill">Kinder- & Jugendlichenpsychotherapie</span>
+      <h1>Sanft, spielerisch, wirksam.</h1>
+      <p class="muted">Für starke Kinder und entspanntere Familien – in der Praxis von <strong>Dr. Agnes Küppers</strong> am <strong>${contact.address_line1}, ${contact.address_zip} ${contact.address_city}</strong>.</p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="/kontakt">Erstes Gespräch</a>
+        <a class="btn btn-ghost" href="/leistungen">Leistungen ansehen</a>
+      </div>
+      <div style="margin-top:18px" class="note">🆘 Krisen: 112 · 116117 · 0800 1110 111</div>
+    </div>
+    <div class="hero-img">
+      <img src="https://source.unsplash.com/1200x900/?kids,therapy,play" alt="Freundliche Praxis-Atmosphäre" width="100%" height="auto">
+    </div>
+  </div>
+</section>
+
+<section class="container reveal">
+  <h2>Einblicke</h2>
+  <div class="gallery">
+    <img src="https://source.unsplash.com/900x700/?kids,art" alt="Kreatives Arbeiten">
+    <img src="https://source.unsplash.com/900x700/?therapy,toys" alt="Therapiematerial">
+    <img src="https://source.unsplash.com/900x700/?calm,room" alt="Ruhiger Raum">
+  </div>
+</section>
+
+<section class="container reveal">
+  <div class="grid grid-3">
+    <div class="card"><h3>Verhaltenstherapie</h3><p>Kindgerecht & evidenzbasiert: Angst, Depression, Zwänge, Tics, Schulstress.</p></div>
+    <div class="card"><h3>Familienarbeit</h3><p>Elterntraining, Psychoedukation, klare Übungen für den Alltag.</p></div>
+    <div class="card"><h3>Diagnostik</h3><p>Strukturierte Interviews, Fragebögen & Testverfahren – verständlich erklärt.</p></div>
+  </div>
+</section>
+` }) %>

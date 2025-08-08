@@ -1,0 +1,18 @@
+<%- include('_layout', { title: 'Impressum', body: `
+<section class="container reveal">
+  <h2>Impressum</h2>
+  <div class="card">
+    <p><strong>Angaben gemäß § 5 TMG</strong></p>
+    <p>Praxis für Kinder- und Jugendlichenpsychotherapie<br/>
+       Dr. Agnes Küppers<br/>
+       ${contact.address_line1}, ${contact.address_zip} ${contact.address_city}</p>
+    <p>Kontakt:<br/>Telefon: ${contact.phone || '<em>bitte ergänzen</em>'}<br/>E-Mail: ${contact.email || '<em>bitte ergänzen</em>'}</p>
+    <p>Berufsbezeichnung: Kinder- und Jugendlichenpsychotherapeutin (Deutschland)<br/>
+       Zuständige Kammer/Aufsichtsbehörde: ${contact.chamber || '<em>bitte ergänzen</em>'}<br/>
+       Berufsrechtliche Regelungen: ${contact.legal_rules || '<em>bitte ergänzen</em>'}<br/>
+       Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV: Dr. Agnes Küppers, Anschrift wie oben.</p>
+    <p>USt-IdNr.: ${contact.ustid || '<em>falls vorhanden</em>'}<br/>Berufshaftpflicht: ${contact.liability || '<em>Versicherer & räumlicher Geltungsbereich</em>'}</p>
+    <p class="note">Bitte juristisch prüfen/ergänzen.</p>
+  </div>
+</section>
+` }) %>

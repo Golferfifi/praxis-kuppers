@@ -1,0 +1,25 @@
+<%- include('../_layout', { title: 'Nachrichten', body: `
+<section class="container">
+  <h2>Nachrichten</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Datum</th><th>Name</th><th>E-Mail</th><th>Nachricht</th><th>Gelesen</th><th>Aktion</th></tr></thead>
+      <tbody>
+        ${msgs.map(m => `
+          <tr>
+            <td>${new Date(m.created_at).toLocaleString()}</td>
+            <td>${m.name}</td>
+            <td>${m.email}</td>
+            <td>${(m.message||'').replace(/</g,'&lt;')}</td>
+            <td>${m.read_at ? 'ja' : 'nein'}</td>
+            <td>${m.read_at ? '' : `<form method="post" action="/admin/messages/${m.id}/read"><input type="hidden" name="_csrf" value="<%= csrfToken %>" /><button class="btn btn-ghost">als gelesen</button></form>`}</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+  <div style="margin:10px 0">
+    <a class="btn btn-ghost" href="/admin/messages/export.csv">CSV exportieren</a>
+    <a class="btn btn-ghost" href="/admin/messages/export.json">JSON exportieren</a>
+  </div>
+</section>
+` }) %>

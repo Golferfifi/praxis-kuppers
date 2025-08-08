@@ -1,0 +1,23 @@
+<%- include('../_layout', { title: 'Galerie', body: `
+<section class="container">
+  <h2>Galerie</h2>
+  <div class="card" style="margin-bottom:16px">
+    <form method="post" enctype="multipart/form-data">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <label>Bild</label><input type="file" name="image" accept="image/*" required>
+      <label>Bildunterschrift (optional)</label><input name="caption" placeholder="kurze Beschreibung">
+      <button class="btn btn-primary" type="submit">Hochladen</button>
+    </form>
+  </div>
+  <div class="gallery">
+    ${imgs.map(i => `
+      <div>
+        <img src="/uploads/${i.filename}" alt="${i.caption||''}" style="height:240px;width:100%;object-fit:cover;border-radius:14px">
+        <form method="post" action="/admin/gallery/${i.id}/delete" style="margin-top:6px">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <button class="btn btn-ghost">Löschen</button>
+        </form>
+      </div>`).join('')}
+  </div>
+</section>
+` }) %>

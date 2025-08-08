@@ -1,0 +1,11 @@
+<%- include('../_layout', { title: 'Admin', body: `
+<section class="container">
+  <h2>Übersicht</h2>
+  <div class="grid grid-3">
+    <div class="card"><h3>Nachrichten</h3><p><strong>${msgCount}</strong> gesamt</p><a href="/admin/messages">anzeigen</a></div>
+    <div class="card"><h3>Galerie</h3><p><strong>${imgCount}</strong> Bilder</p><a href="/admin/gallery">verwalten</a></div>
+    <div class="card"><h3>Einstellungen</h3><p>Adresse, Kontakt, Karte</p><a href="/admin/settings">öffnen</a></div>
+  </div>
+  <form method="post" action="/admin/logout" style="margin-top:16px"><input type="hidden" name="_csrf" value="<%= csrfToken %>" /><button class="btn btn-ghost">Logout</button></form>
+</section>
+` }) %>

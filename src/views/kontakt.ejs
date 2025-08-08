@@ -1,0 +1,41 @@
+<%- include('_layout', { title: 'Kontakt & Lage', body: `
+<section class="container reveal">
+  <h2>Kontakt</h2>
+  <div class="contact-grid">
+    <div class="card">
+      ${typeof error !== 'undefined' ? `<p class="note" style="color:crimson">${error}</p>` : ''}
+      ${typeof success !== 'undefined' ? `<p class="note" style="color:green">${success}</p>` : ''}
+      <form method="post" action="/kontakt">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <div style="display:grid;gap:10px">
+          <div><label for="name">Name</label><input id="name" name="name" placeholder="Ihr Name" required value="${(old&&old.name)||''}" /></div>
+          <div><label for="mail">E-Mail</label><input id="mail" name="email" type="email" placeholder="ihre@mail.de" required value="${(old&&old.email)||''}" /></div>
+          <div><label for="msg">Ihr Anliegen</label><textarea id="msg" name="msg" placeholder="Worum geht es?">${(old&&old.msg)||''}</textarea></div>
+          <label style="display:flex;gap:8px;align-items:center"><input name="consent" type="checkbox" ${(old&&old.consent)?'checked':''} required /><span>Ich stimme zu, dass meine Angaben zur Kontaktaufnahme verarbeitet werden (siehe Datenschutz).</span></label>
+          <button class="btn btn-primary" type="submit">Anfrage senden</button>
+          <p class="note">Wir melden uns i.d.R. innerhalb von 2–3 Werktagen.</p>
+        </div>
+      </form>
+      <div class="card" style="margin-top:12px">
+        <strong>Kontakt</strong><br/>
+        Tel.: ${contact.phone || 'bitte ergänzen'}<br/>
+        E-Mail: ${contact.email || 'bitte ergänzen'}
+      </div>
+    </div>
+    <div>
+      <div id="map" class="reveal"></div>
+      <div class="card" style="margin-top:12px">
+        <strong>Adresse</strong><br/>
+        Dr. Agnes Küppers<br/>${contact.address_line1}<br/>${contact.address_zip} ${contact.address_city}
+        <div class="note" style="margin-top:8px">Parken: Plätze am Marktplatz · ÖPNV: Bus Richtung Passau/Fürstenzell Zentrum.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const coords = [<%= map.lat %>, <%= map.lng %>];
+  const mapObj = L.map('map', { scrollWheelZoom:false }).setView(coords, <%= map.zoom %>);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution:'© OpenStreetMap' }).addTo(mapObj);
+  L.marker(coords).addTo(mapObj).bindPopup('<b>Praxis Dr. Agnes Küppers</b><br>${contact.address_line1}, ${contact.address_zip} ${contact.address_city}');
+</script>
+` }) %>

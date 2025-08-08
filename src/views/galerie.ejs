@@ -1,0 +1,11 @@
+<%- include('_layout', { title: 'Galerie', body: `
+<section class="container reveal">
+  <h2>Galerie</h2>
+  <p class="muted">Ein Eindruck von Atmosphäre, Materialien und Umgebung.</p>
+  <div class="gallery">
+    ${imgs && imgs.length ? imgs.map(i => `
+      <img src="/uploads/${i.filename}" alt="${i.caption||''}">`).join('') : `
+      <div class="card">Noch keine Bilder. Im Admin unter „Galerie“ hochladen.</div>`}
+  </div>
+</section>
+` }) %>

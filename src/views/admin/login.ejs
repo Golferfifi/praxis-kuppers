@@ -1,0 +1,14 @@
+<%- include('../_layout', { title: 'Admin Login', body: `
+<section class="container">
+  <div class="card" style="max-width:460px;margin:auto">
+    <h2>Admin-Login</h2>
+    ${typeof error !== 'undefined' ? `<p class="note" style="color:crimson">${error}</p>` : ''}
+    <form method="post">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <label>E-Mail</label><input name="email" type="email" required />
+      <label>Passwort</label><input name="password" type="password" required />
+      <button class="btn btn-primary" type="submit">Login</button>
+    </form>
+  </div>
+</section>
+` }) %>

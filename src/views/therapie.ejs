@@ -1,0 +1,21 @@
+<%- include('_layout', { title: 'Therapieablauf & Tools', body: `
+<section class="container reveal">
+  <h2>Therapieablauf</h2>
+  <div class="grid grid-3">
+    <div class="card"><h3>1) Erstkontakt</h3><p>Kurze Schilderung, Termin, Unterlagen.</p></div>
+    <div class="card"><h3>2) Erstgespräche</h3><p>Kennenlernen, Diagnostik, Zielklärung.</p></div>
+    <div class="card"><h3>3) Therapie</h3><p>Wöchentliche Sitzungen, Übungen, Elternarbeit, Evaluation.</p></div>
+  </div>
+</section>
+
+<section class="container reveal">
+  <h2>Wie fühlst du dich heute?</h2>
+  <p class="muted">Schieb den Regler, Emoji passt sich an.</p>
+  <div class="card">
+    <div class="grid" style="grid-template-columns:1fr auto;align-items:center">
+      <input id="moodRange" type="range" min="0" max="100" value="55" />
+      <div id="moodFace" class="mood-face" aria-live="polite">🙂</div>
+    </div>
+  </div>
+</section>
+` }) %>
